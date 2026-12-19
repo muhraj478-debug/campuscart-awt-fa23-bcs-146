@@ -1,0 +1,54 @@
+# Local coursework deployment. No paid services required.
+services:
+  mongo:
+    image: mongo:7.0.24
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--nounixsocket"]
+    volumes:
+      - campuscart_mongo_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'try { rs.status() } catch(e) { rs.initiate({_id: \"rs0\", members: [{_id: 0, host: \"mongo:27017\"}]}) }; if (!db.hello().isWritablePrimary) quit(1)' "]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+    restart: unless-stopped
+  api:
+    build:
+      context: .
+      target: api
+    env_file: .env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/campuscart?replicaSet=rs0
+      CLIENT_ORIGIN: http://localhost:3100
+      NODE_ENV: development
+      DATA_DIR: /app/.data
+    volumes:
+      - campuscart_api_files:/app/.data
+    ports:
+      - "127.0.0.1:4100:4100"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4100/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      target: web
+      args:
+        API_INTERNAL_URL: http://api:4100
+    environment:
+      NODE_ENV: production
+      API_INTERNAL_URL: http://api:4100
+    ports:
+      - "127.0.0.1:3100:3100"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  campuscart_mongo_data:
+  campuscart_api_files:

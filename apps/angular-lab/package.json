@@ -1,0 +1,15 @@
+{
+  "name": "@campuscart/angular-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@angular/common": "^20.3.36",
+    "@angular/compiler": "^20.3.36",
+    "@angular/core": "^20.3.36",
+    "@angular/forms": "^20.3.36",
+    "@angular/platform-browser": "^20.3.36",
+    "rxjs": "^7.8.2",
+    "zone.js": "~0.15.1"
+  }
+}

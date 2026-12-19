@@ -1,0 +1,44 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> campuscart@1.0.0 pretest
+> npm run build:shared
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> campuscart@1.0.0 build:shared
+> tsc -p packages/shared/tsconfig.json
+
+
+> campuscart@1.0.0 test
+> node --import tsx --test --test-concurrency=1 tests/*.test.ts
+
+Demo accounts and catalog are available. Existing records preserved.
+✔ health, structured 404, request logging headers, malformed JSON (3251.142439ms)
+✔ catalog filtering, sorting, pagination, populated seller and stock virtual (44.996865ms)
+✔ registration cannot assign admin role and invalid login is rejected (760.607372ms)
+✔ HttpOnly cookie, no password disclosure, protected routes, role checks and origin guard (26.960075ms)
+✔ admin product CRUD and server validation (61.613495ms)
+✔ cart rejects invalid stock and duplicate concurrent edits remain one line (76.507825ms)
+✔ checkout uses database prices, clears cart, decrements stock and is idempotent (44.404703ms)
+✔ order ownership, cancellation restores stock only once, illegal transition rejected (51.470646ms)
+✔ concurrent checkout cannot oversell the last item (57.893584ms)
+✔ failed multi-item checkout rolls back every stock change (46.32558ms)
+✔ private note CRUD, isolation and export (45.205013ms)
+✔ admin order fulfillment transitions and dashboard population (55.643388ms)
+✔ logout revokes the server session and copied old cookies no longer work (344.689169ms)
+Demo accounts and catalog are available. Existing records preserved.
+✔ demo seeding preserves renamed products, edited stock and deleted notes (57.001395ms)
+✔ core HTTP/URL server handles greeting, validated math, search and 404 (33.104384ms)
+✔ currency totals use integer cents (21.868699ms)
+✔ typed inventory rejects duplicates and invalid quantities and returns copies (0.36906ms)
+✔ CSV quotes values and neutralizes spreadsheet formulas (0.200733ms)
+✔ filesystem notes create, read, append, duplicate refusal, path confinement and delete (580.139509ms)
+✔ WiredTiger data survives a database stop and restart without cleanup (4114.050501ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13180.561656

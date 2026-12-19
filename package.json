@@ -1,0 +1,51 @@
+{
+    "name":  "campuscart",
+    "version":  "1.0.0",
+    "private":  true,
+    "type":  "module",
+    "description":  "CSC337 Advanced Web Technologies full-stack campus marketplace",
+    "workspaces":  [
+                       "apps/*",
+                       "packages/*"
+                   ],
+    "engines":  {
+                    "node":  "\u003e=22.12.0"
+                },
+    "scripts":  {
+                    "setup":  "node scripts/setup.mjs \u0026\u0026 npm run build:shared",
+                    "db":  "node --import tsx scripts/database.ts",
+                    "dev":  "npm run build:shared \u0026\u0026 npm run build:angular \u0026\u0026 concurrently -k -n DB,API,WEB -c yellow,cyan,green \"npm run db\" \"npm run dev -w @campuscart/api\" \"npm run dev -w @campuscart/web\"",
+                    "dev:external":  "npm run build:shared \u0026\u0026 npm run build:angular \u0026\u0026 concurrently -k -n API,WEB \"npm run dev -w @campuscart/api\" \"npm run dev -w @campuscart/web\"",
+                    "build:angular":  "node apps/angular-lab/build.mjs",
+                    "build":  "npm run build:shared \u0026\u0026 npm run build:angular \u0026\u0026 npm run build -w @campuscart/api \u0026\u0026 npm run build -w @campuscart/web",
+                    "start":  "concurrently -k -n API,WEB \"npm run start -w @campuscart/api\" \"npm run start -w @campuscart/web\"",
+                    "typecheck":  "tsc -p apps/api/tsconfig.json --noEmit \u0026\u0026 tsc -p apps/web/tsconfig.json --noEmit \u0026\u0026 tsc -p apps/angular-lab/tsconfig.json --noEmit",
+                    "test":  "node --import tsx --test --test-concurrency=1 tests/*.test.ts",
+                    "notes":  "node scripts/notes.mjs",
+                    "basic-server":  "node scripts/basic-server.mjs",
+                    "inventory-demo":  "node --import tsx scripts/inventory-demo.ts",
+                    "build:shared":  "tsc -p packages/shared/tsconfig.json",
+                    "pretest":  "npm run build:shared",
+                    "test:e2e":  "node tests/e2e.mjs",
+                    "format":  "prettier --write \"apps/**/*.{ts,tsx,mjs,css,json,html}\" \"packages/**/*.{ts,json}\" \"scripts/*.{mjs,ts}\" \"tests/*.{ts,mjs}\" \"docs/*.md\" \"*.{json,mjs,md}\"",
+                    "verify":  "npm run typecheck \u0026\u0026 npm test \u0026\u0026 npm run build",
+                    "start:windows":  "concurrently -k -n DB,APP \"npm run db\" \"npm start\""
+                },
+    "devDependencies":  {
+                            "@playwright/test":  "^1.66.1",
+                            "@types/bcryptjs":  "^2.4.6",
+                            "@types/cookie-parser":  "^1.4.9",
+                            "@types/cors":  "^2.8.19",
+                            "@types/express":  "^5.0.3",
+                            "@types/jsonwebtoken":  "^9.0.10",
+                            "@types/node":  "^24.0.0",
+                            "@types/supertest":  "^6.0.3",
+                            "concurrently":  "^9.2.0",
+                            "esbuild":  "^0.25.0",
+                            "mongodb-memory-server-core":  "12.1.0",
+                            "prettier":  "^3.10.3",
+                            "supertest":  "^7.1.0",
+                            "tsx":  "^4.20.0",
+                            "typescript":  "~5.9.3"
+                        }
+}

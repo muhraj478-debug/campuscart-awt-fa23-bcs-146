@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.next/
+dist/
+.data/
+*.tsbuildinfo
+apps/web/public/angular-lab/main.js
+apps/web/public/angular-lab/main.js.map
+test-results/

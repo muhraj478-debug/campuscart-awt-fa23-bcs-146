@@ -1,0 +1,3 @@
+# Optional documentation tools only. Not needed to run the Node.js application.
+reportlab>=4.0
+pypdf>=5.0

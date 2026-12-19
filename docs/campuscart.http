@@ -1,0 +1,102 @@
+@base = http://localhost:4100/api
+@origin = http://localhost:3100
+# Use VS Code REST Client with its cookie jar enabled.
+# Replace resource IDs below with IDs returned by your own database.
+@productId = REPLACE_WITH_PRODUCT_ID
+@noteId = REPLACE_WITH_NOTE_ID
+@orderId = REPLACE_WITH_ORDER_ID
+
+### Health
+GET {{base}}/health
+
+### Student login (stores the session cookie)
+POST {{base}}/auth/login
+Content-Type: application/json
+Origin: {{origin}}
+
+{"email":"student@campuscart.local","password":"CampusStudent!2026"}
+
+### Current user
+GET {{base}}/auth/me
+
+### Search and filter
+GET {{base}}/products?category=Electronics&inStock=true&sort=price-asc
+
+### One product
+GET {{base}}/products/{{productId}}
+
+### Set cart quantity
+PUT {{base}}/cart
+Content-Type: application/json
+Origin: {{origin}}
+
+{"productId":"{{productId}}","quantity":1}
+
+### View cart
+GET {{base}}/cart
+
+### Checkout (generate a NEW UUID for a different order)
+POST {{base}}/orders
+Content-Type: application/json
+Origin: {{origin}}
+Idempotency-Key: 98071332-fae8-43c7-bd71-f4b9cfc7d561
+
+{"pickup":"Library · Ground floor"}
+
+### My orders
+GET {{base}}/orders
+
+### Cancel own placed order
+PATCH {{base}}/orders/{{orderId}}
+Content-Type: application/json
+Origin: {{origin}}
+
+{"status":"cancelled"}
+
+### Create note
+POST {{base}}/notes
+Content-Type: application/json
+Origin: {{origin}}
+
+{"title":"Revision plan","content":"Review React hooks and Express middleware."}
+
+### Update note
+PATCH {{base}}/notes/{{noteId}}
+Content-Type: application/json
+Origin: {{origin}}
+
+{"completed":true}
+
+### Export own notes
+GET {{base}}/notes/export
+
+### Dashboard
+GET {{base}}/dashboard
+
+### Logout
+POST {{base}}/auth/logout
+Origin: {{origin}}
+
+### Admin login
+POST {{base}}/auth/login
+Content-Type: application/json
+Origin: {{origin}}
+
+{"email":"admin@campuscart.local","password":"CampusAdmin!2026"}
+
+### Create product (admin)
+POST {{base}}/products
+Content-Type: application/json
+Origin: {{origin}}
+
+{"name":"Demo notebook","description":"A new notebook for the project demonstration.","price":600,"category":"Stationery","quantity":10,"image":"/products/notebook.svg","featured":false}
+
+### Update product (admin)
+PATCH {{base}}/products/{{productId}}
+Content-Type: application/json
+Origin: {{origin}}
+
+{"quantity":8,"price":650}
+
+### Export inventory (admin)
+GET {{base}}/dashboard/inventory.csv

@@ -1,0 +1,117 @@
+{
+    "completedAt":  "2026-12-19T22:57:35.2179653+05:00",
+    "mongodb":  "8.2.4",
+    "node":  "24.15.0",
+    "result":  "PASS",
+    "testStages":  {
+                       "value":  [
+                                     {
+                                         "exitCode":  0,
+                                         "seconds":  45.8,
+                                         "stage":  "unit-api-persistence"
+                                     },
+                                     {
+                                         "exitCode":  0,
+                                         "seconds":  6.1,
+                                         "stage":  "dependency-audit"
+                                     }
+                                 ],
+                       "Count":  2
+                   },
+    "dependencyVulnerabilities":  {
+                                      "info":  0,
+                                      "low":  0,
+                                      "moderate":  0,
+                                      "high":  0,
+                                      "critical":  0,
+                                      "total":  0
+                                  },
+    "qaDirectory":  "C:\\ProgramData\\SentinelX\\workspace\\CampusCart-QA-20261219",
+    "browser":  {
+                    "result":  "PASS",
+                    "checks":  [
+                                   "Desktop catalog, filters, search, sorting and persistent theme",
+                                   "Student login, add to cart, quantity update and pickup checkout",
+                                   "Notes create, edit, complete, delete; dashboard and student role restrictions",
+                                   "Private notes text download and admin inventory CSV download",
+                                   "Admin login, inventory create/edit/remove and order fulfillment",
+                                   "Real Angular catalog, ngModel search, Input/Output cart, DI and status directives",
+                                   "390px mobile layout, navigation and complete 13-lab guide",
+                                   "New student registration and automatic sign-in",
+                                   "Empty product search and nonexistent product error state",
+                                   "Invalid login feedback, password visibility and successful retry",
+                                   "API gateway origin protection, bounded body, private export and HttpOnly session",
+                                   "API outage gateway response, visible error, recovery retry, session and data persistence"
+                               ],
+                    "runtimeErrors":  [
+
+                                      ]
+                },
+    "sourceEquivalence":  {
+                              "differentFiles":  [
+
+                                                 ],
+                              "result":  "PASS",
+                              "sourceFilesCompared":  59
+                          },
+    "os":  "Windows 11",
+    "live":  {
+                 "products":  12,
+                 "homepageStatus":  200,
+                 "catalogUnchanged":  true,
+                 "apiStatus":  "ok",
+                 "angularStatus":  200,
+                 "ports":  [
+                               {
+                                   "LocalAddress":  "127.0.0.1",
+                                   "LocalPort":  27117,
+                                   "OwningProcess":  7380
+                               },
+                               {
+                                   "LocalAddress":  "127.0.0.1",
+                                   "LocalPort":  27017,
+                                   "OwningProcess":  6844
+                               },
+                               {
+                                   "LocalAddress":  "0.0.0.0",
+                                   "LocalPort":  4100,
+                                   "OwningProcess":  13024
+                               },
+                               {
+                                   "LocalAddress":  "0.0.0.0",
+                                   "LocalPort":  3100,
+                                   "OwningProcess":  14296
+                               }
+                           ]
+             },
+    "unitApiPersistenceTests":  {
+                                    "skipped":  0,
+                                    "failed":  0,
+                                    "passed":  20
+                                },
+    "buildStages":  {
+                        "value":  [
+                                      {
+                                          "exitCode":  0,
+                                          "seconds":  114.4,
+                                          "stage":  "install"
+                                      },
+                                      {
+                                          "exitCode":  0,
+                                          "seconds":  112.2,
+                                          "stage":  "build"
+                                      },
+                                      {
+                                          "exitCode":  0,
+                                          "seconds":  37.6,
+                                          "stage":  "typecheck"
+                                      }
+                                  ],
+                        "Count":  3
+                    },
+    "qaPortsClean":  true,
+    "browserStage":  {
+                         "exitCode":  0,
+                         "seconds":  66.9
+                     }
+}
